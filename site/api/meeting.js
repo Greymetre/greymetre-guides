@@ -12,6 +12,13 @@ const SENDERS = {
 const OFFERS = {
   demo: { label: '30-minute RARE OS demo', short: 'demo' },
   replay: { label: '30-minute order replay', short: 'order replay' },
+  consult: { label: 'free 30-minute consulting call', short: 'consulting call' },
+};
+// Line used in the confirmation email for each offer (added 04-Dec-2026 with /inventory)
+const NEXT_LINE = {
+  demo: 'We will run a new order, a supplier delay and a demand spike through a sample plant, live.',
+  replay: 'If you can, keep the details of the order that went wrong handy (dates, quantity, what slipped). No data upload is needed to start.',
+  consult: 'On the call we will look at where your excess stock comes from, why shortages still happen, and the first thing to change in how you plan. No data upload is needed.',
 };
 
 const clean = (v, n = 200) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
@@ -70,7 +77,7 @@ export default async function handler(req, res) {
     `Hi ${first},`, ``,
     `Thank you for requesting a ${offer.label}. ${d.phone ? `I will call you on ${d.phone}` : 'I will write to you'} within one working day to fix a time that suits you.`, ``,
     `If you would rather pick a slot now, here is my calendar:`, book, ``,
-    offerKey === 'replay' ? `If you can, keep the details of the order that went wrong handy (dates, quantity, what slipped). No data upload is needed to start.` : `We will run a new order, a supplier delay and a demand spike through a sample plant, live.`, ``,
+    NEXT_LINE[offerKey], ``,
     `Warm regards,`, s.name, `${s.title} | Greymetre`, `LinkedIn: ${s.linkedin} | ${s.phone}`,
   ].join('\n');
   const F = 'font-family:Arial,Helvetica,sans-serif;';
@@ -81,7 +88,7 @@ export default async function handler(req, res) {
 <p>Thank you for requesting a ${esc(offer.label)}. ${d.phone ? `I will call you on ${esc(d.phone)}` : 'I will write to you'} within one working day to fix a time that suits you.</p>
 <p>If you would rather pick a slot now:</p>
 <p><a href="${esc(book)}" style="display:inline-block;background:#0E6E5C;color:#fff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:6px">Choose a time</a></p>
-<p>${offerKey === 'replay' ? 'If you can, keep the details of the order that went wrong handy (dates, quantity, what slipped). No data upload is needed to start.' : 'We will run a new order, a supplier delay and a demand spike through a sample plant, live.'}</p>
+<p>${esc(NEXT_LINE[offerKey])}</p>
 <p style="margin-top:24px">Warm regards,<br><strong>${esc(s.name)}</strong><br><span style="color:#4A5A64;font-size:14px">${esc(s.title)} | <a href="https://greymetre.io" style="color:#0E6E5C">Greymetre</a><br><a href="${s.linkedin}" style="color:#0E6E5C">LinkedIn</a> | ${s.phone}</span></p>
 </td></tr></table></td></tr></table></body></html>`;
   const tags = [{ name: 'type', value: 'meeting_request' }, { name: 'offer', value: offerKey }, { name: 'source', value: tagSafe(d.utm_source) }, { name: 'mailbox', value: s.key }];
