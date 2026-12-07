@@ -25,8 +25,11 @@ input,select{font:inherit}
 button[disabled]{opacity:.7;cursor:progress}
 input:focus,select:focus{outline:2px solid #0E6E5C;outline-offset:1px}
 </style>
+<!-- Meta Pixel (added v9.1, 07-Dec-2026) -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1026378669871480');fbq('track','PageView');</script>
 </head>
 <body data-offer="replay" data-lever="availability">
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1026378669871480&ev=PageView&noscript=1"></noscript>
 
 
 <div style="font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #14232E; background: #FFFFFF; min-height: 100vh">
@@ -218,6 +221,7 @@ input:focus,select:focus{outline:2px solid #0E6E5C;outline-offset:1px}
           err.textContent = res.j.error || 'Please check the form.'; err.hidden = false;
           btn.disabled = false; btn.textContent = 'Book the replay'; return;
         }
+        try { if (window.fbq) fbq('track', 'Lead', { content_name: offer, content_category: lever, utm_source: q.get('utm_source') || '' }); } catch (e2) {}
         done();
       })
       .catch(function () { done(); });
